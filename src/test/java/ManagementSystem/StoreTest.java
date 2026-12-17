@@ -9,6 +9,8 @@ import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
+import java.util.List;
+
 public class StoreTest {
     private Store store;
 
@@ -62,5 +64,37 @@ public class StoreTest {
     @Test(expectedExceptions = NoMediaAvailabelException.class)
     public void testRemoveNonExistingMedia() throws NoMediaAvailabelException {
         store.removeMedia("CD2");
+    }
+
+    @Test
+    public void testFindMediaById() throws MediaAlreadyExsistsException, NoMediaAvailabelException {
+        //CREATE CD
+        Media cd = new CD("CD1", "Metallica", "Black Album", "Thrash Metal", 1991);
+
+        //ADD CD TO THE STORE
+        store.addMedia(cd);
+
+        //VERIFY THAT THE CD IS PRESENT
+        Media result = store.findMediaById(cd.getId());
+        Assert.assertEquals(result.getId(), cd.getId());
+        Assert.assertNotNull(result);
+    }
+
+    @Test
+    public void testFindNonExistingMediaById() throws NoMediaAvailabelException {
+        Media result = store.findMediaById("CD99");
+        Assert.assertNull(result);
+    }
+
+    @Test
+    public void testFindMediaByTitle() throws MediaAlreadyExsistsException {
+        Media cd = new CD("CD1", "Metallica", "Black Album", "Thrash Metal", 1991);
+        store.addMedia(cd);
+
+        List<Media> result = store.findAllMediaByTitle(cd.getTitle());
+        Assert.assertNotNull(result);
+        Assert.assertEquals(result.size(), 1);
+       Assert.assertEquals(result.get(0).getTitle(), cd.getTitle());
+
     }
 }
