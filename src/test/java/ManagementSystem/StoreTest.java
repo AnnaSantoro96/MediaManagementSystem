@@ -218,4 +218,319 @@ public class StoreTest {
         Assert.assertNotNull(media);
         Assert.assertEquals(media.getYear(), 1993);
     }
+
+     @Test
+     public void testGetMediaSortedByTitle() throws MediaAlreadyExsistsException {
+         Media cd1 = new CD("CD1", "Metallica",  "Master Of Puppets", "Thrash Metal", 1986);
+         Media cd2 = new CD("CD2", "Metallica",  "Black Album", "Thrash Metal", 1990);
+         Media cd3 = new CD("CD3", "Metallica", "Ride The Lightning", "Heavy Metal", 1984);
+
+         store.addMedia(cd1);
+         store.addMedia(cd2);
+         store.addMedia(cd3);
+
+        List<Media> result = store.getMediaSortedByTitle();
+
+         Assert.assertNotNull(result);
+        Assert.assertEquals(result.size(), 3);
+        Assert.assertEquals(result.get(0).getTitle(), "Black Album");
+        Assert.assertEquals(result.get(1).getTitle(), "Master Of Puppets");
+        Assert.assertEquals(result.get(2).getTitle(), "Ride The Lightning");
+     }
+
+     @Test
+    public void testGetMediaSortedByYear() throws MediaAlreadyExsistsException {
+         Media cd1 = new CD("CD1", "Metallica",  "Master Of Puppets", "Thrash Metal", 1986);
+         Media cd2 = new CD("CD2", "Metallica",  "Black Album", "Thrash Metal", 1990);
+         Media cd3 = new CD("CD3", "Metallica", "Ride The Lightning", "Heavy Metal", 1984);
+
+         store.addMedia(cd1);
+         store.addMedia(cd2);
+         store.addMedia(cd3);
+
+         List<Media> result = store.getMediaSortedByYear();
+
+         Assert.assertNotNull(result);
+         Assert.assertEquals(result.size(), 3);
+         Assert.assertEquals(result.get(0).getYear(), 1990);
+         Assert.assertEquals(result.get(1).getYear(), 1986);
+         Assert.assertEquals(result.get(2).getYear(), 1984);
+     }
+
+     @Test
+    public void testGetMediaSortedByArtist() throws MediaAlreadyExsistsException {
+         Media cd1 = new CD("CD1", "Metallica", "Black Album", "Thrash Metal", 1991);
+         Media cd2 = new CD("CD2", "Slayer", "Raining Blood", "Thrash Metal", 1986);
+         Media cd3 = new CD("CD3", "Iron Maiden", "Fear Of The Dark", "Heavy Metal", 1992);
+
+         store.addMedia(cd1);
+         store.addMedia(cd2);
+         store.addMedia(cd3);
+
+         List<Media> result = store.getMediaSortedByArtist();
+
+         Assert.assertNotNull(result);
+         Assert.assertEquals(result.size(), 3);
+         Assert.assertEquals(result.get(0).getArtist(), "Iron Maiden");
+         Assert.assertEquals(result.get(1).getArtist(), "Metallica");
+         Assert.assertEquals(result.get(2).getArtist(), "Slayer");
+     }
+
+     @Test
+    public void testGetMediaSortedByArtistAndTitle() throws MediaAlreadyExsistsException {
+         Media cd1 = new CD("CD1", "Metallica", "Black Album", "Thrash Metal", 1991);
+         Media cd2 = new CD("CD2", "Slayer", "Raining Blood", "Thrash Metal", 1986);
+         Media cd3 = new CD("CD3", "Iron Maiden", "Fear Of The Dark", "Heavy Metal", 1992);
+         Media cd4 = new CD("CD4", "Metallica", "Ride The Lightning", "Heavy Metal", 1984);
+
+         store.addMedia(cd1);
+         store.addMedia(cd2);
+         store.addMedia(cd3);
+         store.addMedia(cd4);
+
+         List<Media> result = store.getMediaSortedByArtistAndTitle();
+
+         Assert.assertNotNull(result);
+         Assert.assertEquals(result.size(), 4);
+         Assert.assertEquals(result.get(0).getArtist(), "Iron Maiden");
+         Assert.assertEquals(result.get(0).getTitle(), "Fear Of The Dark");
+         Assert.assertEquals(result.get(1).getArtist(), "Metallica");
+         Assert.assertEquals(result.get(1).getTitle(), "Black Album");
+         Assert.assertEquals(result.get(2).getArtist(), "Metallica");
+         Assert.assertEquals(result.get(2).getTitle(), "Ride The Lightning");
+         Assert.assertEquals(result.get(3).getArtist(), "Slayer");
+         Assert.assertEquals(result.get(3).getTitle(), "Raining Blood");
+     }
+
+     @Test
+    public void testGetMediaSortedByArtistYearTitle() throws MediaAlreadyExsistsException {
+         Media cd1 = new CD("CD1", "Metallica", "Black Album", "Thrash Metal", 1991);
+         Media cd2 = new CD("CD2", "Slayer", "Raining Blood", "Thrash Metal", 1986);
+         Media cd3 = new CD("CD3", "Iron Maiden", "Fear Of The Dark", "Heavy Metal", 1992);
+         Media cd4 = new CD("CD4", "Metallica", "Ride The Lightning", "Heavy Metal", 1984);
+         Media cd5 = new CD("CD5", "Iron Maiden", "Brave New World", "Heavy Metal", 1992);
+
+         store.addMedia(cd1);
+         store.addMedia(cd2);
+         store.addMedia(cd3);
+         store.addMedia(cd4);
+         store.addMedia(cd5);
+
+         List<Media> result = store.getMediaSortedByArtistYearTitle();
+
+         Assert.assertNotNull(result);
+         Assert.assertEquals(result.size(), 5);
+
+         Assert.assertEquals(result.get(0).getArtist(), "Iron Maiden");
+         Assert.assertEquals(result.get(0).getYear(), 1992);
+         Assert.assertEquals(result.get(0).getTitle(), "Brave New World");
+
+         Assert.assertEquals(result.get(1).getArtist(), "Iron Maiden");
+         Assert.assertEquals(result.get(1).getYear(), 1992);
+         Assert.assertEquals(result.get(1).getTitle(), "Fear Of The Dark");
+
+         Assert.assertEquals(result.get(2).getArtist(), "Metallica");
+         Assert.assertEquals(result.get(2).getYear(), 1991);
+         Assert.assertEquals(result.get(2).getTitle(), "Black Album");
+
+         Assert.assertEquals(result.get(3).getArtist(), "Metallica");
+         Assert.assertEquals(result.get(3).getYear(), 1984);
+         Assert.assertEquals(result.get(3).getTitle(), "Ride The Lightning");
+
+         Assert.assertEquals(result.get(4).getArtist(), "Slayer");
+         Assert.assertEquals(result.get(4).getYear(), 1986);
+         Assert.assertEquals(result.get(4).getTitle(), "Raining Blood");
+     }
+
+     @Test
+     public void testGetMediaSortedByTitleWithEmptyStore(){
+        List<Media> result = store.getMediaSortedByTitle();
+
+        Assert.assertNotNull(result);
+        Assert.assertEquals(result.size(), 0);
+     }
+
+     @Test
+    public void testGetMediaSortedByYearWithEmptyStore(){
+        List<Media> result = store.getMediaSortedByYear();
+
+        Assert.assertNotNull(result);
+        Assert.assertEquals(result.size(), 0);
+     }
+
+     @Test
+    public void testGetMediaSortedByArtistWithEmptyStore(){
+        List<Media> result = store.getMediaSortedByArtist();
+
+        Assert.assertNotNull(result);
+        Assert.assertEquals(result.size(), 0);
+     }
+
+     @Test
+    public void testGetMediaSortedByArtistAndTitleWithEmptyStore(){
+        List<Media> result = store.getMediaSortedByArtistAndTitle();
+
+         Assert.assertNotNull(result);
+         Assert.assertEquals(result.size(), 0);
+     }
+
+    @Test
+    public void testGetMediaSortedByArtistYearTitleWithEmptyStore(){
+        List<Media> result = store.getMediaSortedByArtistYearTitle();
+
+        Assert.assertNotNull(result);
+        Assert.assertEquals(result.size(), 0);
+    }
+
+    @Test
+    public void testFindAllMediaByTitleWithEmptyStore(){
+        List<Media> result = store.findAllMediaByTitle("Invalid title");
+
+        Assert.assertNotNull(result);
+        Assert.assertEquals(result.size(), 0);
+    }
+
+    @Test
+    public void testFindAllMediaByArtistWithEmptyStore(){
+        List<Media> result = store.findAllMediaByArtist("Invalid Artist");
+
+        Assert.assertNotNull(result);
+        Assert.assertEquals(result.size(), 0);
+    }
+
+    @Test
+    public void testFindAllMediaByGenreWithEmptyStore(){
+        List<Media> result = store.findAllMediaByGenre("Invalid Genre");
+
+        Assert.assertNotNull(result);
+        Assert.assertEquals(result.size(), 0);
+    }
+
+    @Test
+    public void testFindAllMediaByTitleWithNoMatches() throws MediaAlreadyExsistsException {
+        Media cd1 = new CD("CD1", "Metallica", "Black Album", "Thrash Metal", 1991);
+        Media cd2 = new CD("CD2", "Slayer", "Raining Blood", "Thrash Metal", 1986);
+        Media cd3 = new CD("CD3", "Iron Maiden", "Fear Of The Dark", "Heavy Metal", 1992);
+
+        store.addMedia(cd1);
+        store.addMedia(cd2);
+        store.addMedia(cd3);
+
+        List<Media> result = store.findAllMediaByTitle("Invalid Title");
+
+        Assert.assertNotNull(result);
+        Assert.assertEquals(result.size(), 0);
+    }
+
+    @Test
+    public void testFindAllMediaByArtistWithNoMatches() throws MediaAlreadyExsistsException {
+        Media cd1 = new CD("CD1", "Metallica", "Black Album", "Thrash Metal", 1991);
+        Media cd2 = new CD("CD2", "Slayer", "Raining Blood", "Thrash Metal", 1986);
+        Media cd3 = new CD("CD3", "Iron Maiden", "Fear Of The Dark", "Heavy Metal", 1992);
+
+        store.addMedia(cd1);
+        store.addMedia(cd2);
+        store.addMedia(cd3);
+
+        List<Media> result = store.findAllMediaByArtist("Invalid Artist");
+
+        Assert.assertNotNull(result);
+        Assert.assertEquals(result.size(), 0);
+    }
+
+    @Test
+    public void testFindAllMediaByGenreWithNoMatches() throws MediaAlreadyExsistsException {
+        Media cd1 = new CD("CD1", "Metallica", "Black Album", "Thrash Metal", 1991);
+        Media cd2 = new CD("CD2", "Slayer", "Raining Blood", "Thrash Metal", 1986);
+        Media cd3 = new CD("CD3", "Iron Maiden", "Fear Of The Dark", "Heavy Metal", 1992);
+
+        store.addMedia(cd1);
+        store.addMedia(cd2);
+        store.addMedia(cd3);
+
+        List<Media> result = store.findAllMediaByGenre("Invalid Genre");
+
+        Assert.assertNotNull(result);
+        Assert.assertEquals(result.size(), 0);
+    }
+
+    @Test(expectedExceptions = IllegalArgumentException.class)
+    public void testFindAllMediaByNullTitle(){
+        store.findAllMediaByTitle(null);
+    }
+
+    @Test(expectedExceptions = IllegalArgumentException.class)
+    public void testFindAllMediaByEmptyTitle(){
+        store.findAllMediaByTitle("");
+    }
+
+    @Test(expectedExceptions = IllegalArgumentException.class)
+    public void testFindAllMediaByNullArtist(){
+        store.findAllMediaByArtist(null);
+    }
+
+    @Test(expectedExceptions = IllegalArgumentException.class)
+    public void testFindAllMediaByEmptyArtist(){
+        store.findAllMediaByArtist("");
+    }
+
+    @Test(expectedExceptions = IllegalArgumentException.class)
+    public void testFindAllMediaByNullGenre(){
+        store.findAllMediaByGenre(null);
+    }
+
+    @Test(expectedExceptions = IllegalArgumentException.class)
+    public void testFindAllMediaByEmptyGenre(){
+        store.findAllMediaByGenre("");
+    }
+
+    @Test(expectedExceptions = IllegalArgumentException.class)
+    public void testFindAllMediaByBlankArtist() {
+        store.findAllMediaByArtist("   ");
+    }
+
+    @Test(expectedExceptions = IllegalArgumentException.class)
+    public void testFindAllMediaByBlankGenre() {
+        store.findAllMediaByGenre("   ");
+    }
+
+    @Test(expectedExceptions = IllegalArgumentException.class)
+    public void testFindAllMediaByBlankTitle() {
+        store.findAllMediaByTitle("   ");
+    }
+
+    @Test(expectedExceptions = IllegalArgumentException.class)
+    public void testFindMediaByNullID() throws NoMediaAvailabelException {
+        store.findMediaById(null);
+    }
+
+    @Test(expectedExceptions = IllegalArgumentException.class)
+    public void testFindMediaByEmptyID() throws NoMediaAvailabelException {
+        store.findMediaById("");
+    }
+
+    @Test(expectedExceptions = IllegalArgumentException.class)
+    public void testFindMediaByBlankID() throws NoMediaAvailabelException {
+        store.findMediaById("   ");
+    }
+
+    @Test(expectedExceptions = IllegalArgumentException.class)
+    public void testRemoveMediaWithNullID() throws NoMediaAvailabelException {
+        store.removeMedia(null);
+    }
+
+    @Test(expectedExceptions = IllegalArgumentException.class)
+    public void testRemoveMediaWithEmptyID() throws NoMediaAvailabelException {
+        store.removeMedia("");
+    }
+
+    @Test(expectedExceptions = IllegalArgumentException.class)
+    public void testRemoveMediaWithBlankID() throws NoMediaAvailabelException {
+        store.removeMedia("   ");
+    }
+
+    @Test(expectedExceptions = IllegalArgumentException.class)
+    public void testAddNullMedia() throws MediaAlreadyExsistsException {
+        store.addMedia(null);
+    }
 }
