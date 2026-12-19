@@ -48,18 +48,15 @@ public class StoreTest {
 
     @Test
     public void testRemoveMedia() throws NoMediaAvailabelException, MediaAlreadyExsistsException {
-        //CREATE CD
         Media cd = new CD("CD1", "Metallica", "Black Album", "Thrash Metal", 1991);
 
-        //ADD CD TO THE STORE
         store.addMedia(cd);
-
-        //REMOVE CD TO THE STORE
         store.removeMedia(cd.getId());
 
-        //VERIFY THAT CD IS REMOVE
-        Media find = store.findMediaById(cd.getId());
-        Assert.assertNull(find, "The media should have been removed");
+        Assert.expectThrows(
+                NoMediaAvailabelException.class,
+                () -> store.findMediaById(cd.getId())
+        );
     }
 
     @Test(expectedExceptions = NoMediaAvailabelException.class)
@@ -81,10 +78,9 @@ public class StoreTest {
         Assert.assertNotNull(result);
     }
 
-    @Test
+    @Test(expectedExceptions = NoMediaAvailabelException.class)
     public void testFindNonExistingMediaById() throws NoMediaAvailabelException {
-        Media result = store.findMediaById("CD99");
-        Assert.assertNull(result);
+        store.findMediaById("CD99");
     }
 
     @Test

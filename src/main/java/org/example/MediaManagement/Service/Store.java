@@ -164,7 +164,9 @@ public class Store {
     public List<Media> getMediaSortedByYear(){
         List<Media> mediaSorted = new ArrayList<>(medias.values());
 
-        Comparator<Media> comparator = Comparator.comparing(Media::getYear);
+        Comparator<Media> comparator =
+                Comparator.comparing(Media::getYear).reversed();
+
         mediaSorted.sort(comparator);
 
         return mediaSorted;
