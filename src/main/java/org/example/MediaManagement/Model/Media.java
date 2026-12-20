@@ -10,18 +10,23 @@ public abstract class Media {
     private String title;
     private String genre;
     private int year;
-    private Type type;
+    private final Type type;
 
     public Media(String id, String artist, String title, String genre, int year, Type type){
         if(id == null || id.isBlank()){
             throw new IllegalArgumentException("Invalid id");
         }
         this.id = id;
+
+        if(type == null){
+            throw new IllegalArgumentException("Invalid type");
+        }
+        this.type = type;
+
         setArtist(artist);
         setTitle(title);
         setGenre(genre);
         setYear(year);
-        setType(type);
     }
 
     public String getId() {
@@ -74,13 +79,6 @@ public abstract class Media {
 
     public Type getType() {
         return type;
-    }
-
-    public void setType(Type type) {
-        if(type == null){
-            throw new IllegalArgumentException("Invalid type");
-        }
-        this.type = type;
     }
 
     @Override

@@ -8,7 +8,7 @@ import java.time.Year;
 import java.util.*;
 
 public class Store {
-    final Map<String, Media> medias;
+   private final Map<String, Media> medias;
 
     public Store(){
         medias = new HashMap<>();
@@ -97,26 +97,27 @@ public class Store {
         return genres;
     }
 
-    public void printAllMedia() throws NoMediaAvailabelException {
-        if(medias.isEmpty()){
+    public List<Media> getAllMedia() throws NoMediaAvailabelException {
+        if (medias.isEmpty()) {
             throw new NoMediaAvailabelException("No media available");
         }
 
-        for(Media media : medias.values()){
-            IO.println(media);
-        }
+        return new ArrayList<>(medias.values());
     }
 
-    public void printAllMediaByYear(int year){
+
+    public List<Media> findAllMediaByYear(int year){
         if(year < 1900 || year > Year.now().getValue()){
             throw new IllegalArgumentException("Invalid year");
         }
 
+        List<Media> mediaList = new ArrayList<>();
         for(Media media : medias.values()){
             if(media.getYear() == year){
-                IO.println(media);
+                mediaList.add(media);
             }
         }
+        return mediaList;
     }
 
     public void updateMedia(String id, String artist, String title, String genre, int year) throws NoMediaAvailabelException {

@@ -1,5 +1,6 @@
 package ManagementSystem;
 
+import com.sun.source.tree.AssertTree;
 import org.example.MediaManagement.Exception.MediaAlreadyExsistsException;
 import org.example.MediaManagement.Exception.NoMediaAvailabelException;
 import org.example.MediaManagement.Model.CD;
@@ -10,6 +11,7 @@ import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 import javax.print.attribute.standard.NumberUp;
+import java.util.ArrayList;
 import java.util.List;
 
 public class StoreTest {
@@ -74,6 +76,7 @@ public class StoreTest {
 
         //VERIFY THAT THE CD IS PRESENT
         Media result = store.findMediaById(cd.getId());
+        Assert.assertNotNull(result);
         Assert.assertEquals(result.getId(), cd.getId());
         Assert.assertNotNull(result);
     }
@@ -528,5 +531,43 @@ public class StoreTest {
     @Test(expectedExceptions = IllegalArgumentException.class)
     public void testAddNullMedia() throws MediaAlreadyExsistsException {
         store.addMedia(null);
+    }
+
+    @Test
+    public void testFindAllMediaByYear() throws MediaAlreadyExsistsException {
+        Media cd1 = new CD("CD1", "Metallica", "Black Album", "Thrash Metal", 1991);
+        Media cd2 = new CD("CD2", "Slayer", "Raining Blood", "Thrash Metal", 1986);
+        Media cd3 = new CD("CD3", "Iron Maiden", "Fear Of The Dark", "Heavy Metal", 1991);
+
+        store.addMedia(cd1);
+        store.addMedia(cd2);
+        store.addMedia(cd3);
+
+        List<Media> result = store.findAllMediaByYear(1991);
+        Assert.assertNotNull(result);
+        Assert.assertEquals(result.size(), 2);
+
+        for(Media media : result){
+            Assert.assertEquals(media.getYear(), 1991);
+        }
+    }
+
+    @Test
+    public void testFindAllMediaByYearWithNoResults() throws MediaAlreadyExsistsException {
+        Media cd1 = new CD("CD1", "Metallica", "Black Album", "Thrash Metal", 1991);
+        Media cd2 = new CD("CD2", "Slayer", "Raining Blood", "Thrash Metal", 1986);
+        Media cd3 = new CD("CD3", "Iron Maiden", "Fear Of The Dark", "Heavy Metal", 1991);
+
+        store.addMedia(cd1);
+        store.addMedia(cd2);
+        store.addMedia(cd3);
+
+        List<Media> result = store.findAllMediaByYear(1990);
+        Assert.assertTrue(result.isEmpty());
+    }
+
+    @Test(expectedExceptions = IllegalArgumentException.class)
+    public void testFindAllMediaByYearWithInvalidYear(){
+        store.findAllMediaByYear(1000);
     }
 }

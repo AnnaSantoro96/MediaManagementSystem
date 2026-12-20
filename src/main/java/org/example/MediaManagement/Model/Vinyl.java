@@ -1,21 +1,22 @@
 package org.example.MediaManagement.Model;
 
+import org.example.MediaManagement.Enum.RPM;
 import org.example.MediaManagement.Enum.Type;
 
 public class Vinyl extends Media {
-    private String rpmType;
+    private RPM rpmType;
 
-    public Vinyl(String id, String artist, String title, String genre, int year,String rpmType){
+    public Vinyl(String id, String artist, String title, String genre, int year,RPM rpmType){
         super(id, artist, title, genre, year, Type.VINYL);
         setRpmType(rpmType);
     }
 
-    public String getRpmType() {
+    public RPM getRpmType() {
         return rpmType;
     }
 
-    public void setRpmType(String rpmType) {
-        if(rpmType == null || rpmType.isBlank()){
+    public void setRpmType(RPM rpmType) {
+        if(rpmType == null){
             throw new IllegalArgumentException("Invalid rpm");
         }
         this.rpmType = rpmType;
