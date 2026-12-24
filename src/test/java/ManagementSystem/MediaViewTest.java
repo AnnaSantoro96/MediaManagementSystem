@@ -2,20 +2,22 @@ package ManagementSystem;
 
 import org.example.MediaManagement.Model.CD;
 import org.example.MediaManagement.Model.Media;
+import org.example.MediaManagement.View.FakeOutputWriter;
 import org.example.MediaManagement.View.MediaView;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
-
 import java.util.ArrayList;
 import java.util.List;
 
 public class MediaViewTest {
     private MediaView mediaView;
+    private FakeOutputWriter fakeOutput;
 
     @BeforeMethod
     public void setUp(){
-        mediaView = new MediaView();
+        fakeOutput = new FakeOutputWriter();
+        mediaView = new MediaView(fakeOutput);
     }
 
     @Test(expectedExceptions = IllegalArgumentException.class)
@@ -29,6 +31,8 @@ public class MediaViewTest {
         mediaView.printMedia(result);
 
         Assert.assertTrue(result.isEmpty());
+        Assert.assertEquals(fakeOutput.getMessages().size(), 1);
+        Assert.assertEquals(fakeOutput.getMessages().get(0), "No media available");
     }
 
     @Test
@@ -41,8 +45,14 @@ public class MediaViewTest {
         result.add(cd2);
 
         mediaView.printMedia(result);
-        Assert.assertTrue(result.contains(cd1));
-        Assert.assertTrue(result.contains(cd2));
-        Assert.assertEquals(result.size(), 2);
+        Assert.assertEquals(fakeOutput.getMessages().size(), 2);
+        Assert.assertEquals(fakeOutput.getMessages().get(0), cd1.toString());
+        Assert.assertEquals(fakeOutput.getMessages().get(1), cd2.toString());
+
+    }
+
+    @Test(expectedExceptions = IllegalArgumentException.class)
+    public void testMediaViewWithNullOutputWriter(){
+        MediaView mediaView1 = new MediaView(null);
     }
 }

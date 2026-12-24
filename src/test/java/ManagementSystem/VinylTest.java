@@ -78,7 +78,7 @@ public class VinylTest {
     @Test
     public void testVinylWithValidRpmType(){
         Vinyl vinyl = new Vinyl("VINYL1", "Metallica", "Black Album", "Thrash Metal", 1991, RPM.RPM_33);
-        Assert.assertEquals(vinyl.getRpmType(), RPM.RPM_33);
+        Assert.assertEquals(vinyl.getRpm(), RPM.RPM_33);
     }
 
     @Test(expectedExceptions = IllegalArgumentException.class)

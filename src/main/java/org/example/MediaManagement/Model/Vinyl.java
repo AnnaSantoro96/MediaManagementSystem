@@ -3,7 +3,7 @@ package org.example.MediaManagement.Model;
 import org.example.MediaManagement.Enum.RPM;
 import org.example.MediaManagement.Enum.Type;
 
-public class Vinyl extends Media {
+public class Vinyl extends Media implements RpmSupport{
     private RPM rpmType;
 
     public Vinyl(String id, String artist, String title, String genre, int year,RPM rpmType){
@@ -11,7 +11,8 @@ public class Vinyl extends Media {
         setRpmType(rpmType);
     }
 
-    public RPM getRpmType() {
+    @Override
+    public RPM getRpm() {
         return rpmType;
     }
 
@@ -25,6 +26,6 @@ public class Vinyl extends Media {
 
     @Override
     public String toString() {
-        return super.toString() + "\nRPM: " + getRpmType();
+        return super.toString() + "\nRPM: " + getRpm();
     }
 }
