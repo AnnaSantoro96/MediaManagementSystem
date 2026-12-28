@@ -24,9 +24,11 @@ public class CDTest {
         CD cd = new CD("   ", "Metallica", "Black Album", "Thrash Metal", 1991);
     }
 
-    @Test(expectedExceptions = IllegalArgumentException.class)
+
+    @Test
     public void testCDWithNullArtist(){
         CD cd = new CD("CD1", null, "Black Album", "Thrash Metal", 1991);
+        Assert.assertNull(cd.getArtist());
     }
 
     @Test(expectedExceptions = IllegalArgumentException.class)

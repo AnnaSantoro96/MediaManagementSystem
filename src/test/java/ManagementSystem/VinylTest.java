@@ -25,9 +25,10 @@ public class VinylTest {
         Vinyl vinyl = new Vinyl("   ", "Metallica", "Black Album", "Thrash Metal", 1991, RPM.RPM_33);
     }
 
-    @Test(expectedExceptions = IllegalArgumentException.class)
+    @Test
     public void testVinylWithNullArtist(){
         Vinyl vinyl = new Vinyl("VINYL1", null, "Black Album", "Thrash Metal", 1991, RPM.RPM_33);
+        Assert.assertNull(vinyl.getArtist());
     }
 
     @Test(expectedExceptions = IllegalArgumentException.class)

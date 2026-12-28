@@ -38,8 +38,8 @@ public abstract class Media {
     }
 
     public void setArtist(String artist) {
-        if(artist == null || artist.isBlank()){
-            throw new IllegalArgumentException("Invalid artist");
+        if(artist != null && artist.isBlank()){
+                throw new IllegalArgumentException("Invalid artist");
         }
         this.artist = artist;
     }
